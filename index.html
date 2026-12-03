@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embellishers Music Band | Christ-centred music ministry, Kenya</title>
+<meta name="description" content="Embellishers Music Band is an independent Christian music ministry in Kenya. See our events, book us for your service, and get our accessories.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎶</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10282B; --deep:#0B1D20; --paper:#F5F6F1; --mist:#E4E9E3; --gold:#E0A526; --gold-d:#9A6A00; --rose:#B4415A; --line:#c9d2cb;
+  --sans:'Bricolage Grotesque',system-ui,sans-serif; --serif:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:18px/1.65 var(--serif);color:var(--ink);background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,.btn,nav,label,.tag{font-family:var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+h2{font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.lead{max-width:60ch;color:#3b5154;margin-bottom:38px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,29,32,.96);color:#fff;backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 18px var(--sans);text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:22px;font-size:15px;align-items:center}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--gold)}
+.cartbtn[hidden]{display:none}.cartbtn{background:var(--gold);color:var(--deep);border:0;border-radius:99px;padding:6px 14px;font:700 14px var(--sans);cursor:pointer}
+@media(max-width:720px){nav a.hide{display:none}nav{gap:12px}}
+
+.hero{background:var(--deep);color:#fff;padding:96px 0 110px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(44px,9.5vw,112px);line-height:.95;font-weight:800;letter-spacing:-.04em;max-width:12ch}
+.hero h1 em{font:italic 400 .62em var(--serif);color:var(--gold);letter-spacing:0;display:block;margin-top:.15em}
+.hero p{max-width:46ch;margin:28px 0 34px;font-size:21px;color:#cfdcd8}
+.hero .motto{font:600 15px var(--sans);letter-spacing:.02em;color:var(--gold);margin-bottom:22px}
+.staff{position:absolute;right:-40px;top:40px;width:min(52vw,520px);opacity:.16;pointer-events:none}
+.btn{display:inline-block;border:2px solid var(--gold);background:var(--gold);color:var(--deep);padding:12px 24px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor;margin-left:8px}
+.btn.sm{padding:8px 18px;font-size:14px}
+
+/* events */
+.filters{display:flex;gap:8px;margin-bottom:22px}
+.filters button{font:600 14px var(--sans);border:1.5px solid var(--ink);background:none;border-radius:99px;padding:6px 16px;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.event{display:grid;grid-template-columns:90px 1fr auto;gap:22px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.event:last-child{border-bottom:1px solid var(--line)}
+.date{font:800 15px/1.1 var(--sans);text-align:center;background:var(--ink);color:#fff;border-radius:12px;padding:12px 6px}
+.date b{display:block;font-size:34px;color:var(--gold)}
+.event h3{font-size:22px;font-weight:600;line-height:1.2}
+.event p{font-size:16px;color:#46605f}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--mist);border-radius:6px;padding:1px 8px;margin-right:6px}
+.event.past{opacity:.6}
+@media(max-width:620px){.event{grid-template-columns:70px 1fr}.event .btn{grid-column:2}}
+
+/* about */
+.about{background:var(--ink);color:#fff}
+.about .lead{color:#c3d3cf}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:38px;margin-top:20px}
+.pillars h3{font-size:24px;color:var(--gold);margin-bottom:6px}
+.pillars p{font-size:17px;color:#d6e2de}
+.verse{font-style:italic;font-size:22px;margin-top:54px;max-width:36ch;border-left:4px solid var(--gold);padding-left:20px}
+.verse small{display:block;font:600 14px var(--sans);font-style:normal;color:var(--gold);margin-top:6px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;grid-auto-flow:dense}
+.gallery figure{position:relative;overflow:hidden;border-radius:14px;background:var(--mist);aspect-ratio:4/3;cursor:zoom-in}
+.gallery figure.wide{grid-column:span 2;aspect-ratio:auto}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font:600 14px var(--sans);color:#fff;background:linear-gradient(transparent,rgba(11,29,32,.85))}
+@media(max-width:560px){.gallery figure.wide{grid-column:auto;aspect-ratio:4/3}}
+#lb{position:fixed;inset:0;background:rgba(5,14,16,.94);z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:78vh;border-radius:8px}
+#lb p{color:#fff;font:600 16px var(--sans);margin-top:14px;text-align:center}
+#lb button{position:absolute;background:rgba(255,255,255,.14);border:0;color:#fff;font:700 24px var(--sans);width:46px;height:46px;border-radius:50%;cursor:pointer}
+#lb .x{top:18px;right:18px}#lb .p{left:14px;top:calc(50% - 23px)}#lb .n{right:14px;top:calc(50% - 23px)}
+/* shop */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.art{height:150px;display:grid;place-items:center;font:800 54px var(--sans);color:rgba(255,255,255,.92)}
+.card .in{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:19px;font-weight:600}
+.card p{font-size:15px;color:#55696a;line-height:1.45}
+.price{font:800 18px var(--sans)}
+.card select{font:15px var(--sans);padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.card .btn{margin-top:auto;text-align:center}
+
+.shop{padding:56px 0;background:var(--paper)}
+.shop h2{font-size:26px}.shop .lead{font-size:16px;margin-bottom:22px}
+.shop .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.shop .art{height:64px;font-size:30px}.shop .card{border-radius:12px}
+.shop .card .in{padding:10px 12px 14px;gap:5px}.shop .card h3{font-size:15px}
+.shop .card p{display:none}.shop .price{font-size:15px}
+/* booking */
+.book{background:var(--mist)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px}
+.form .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input,select,textarea{width:100%;font:17px var(--serif);padding:11px 12px;border:1.5px solid #9fb0a9;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:15px;color:#46605f}
+@media(max-width:620px){.form{grid-template-columns:1fr}}
+
+/* cart drawer */
+#drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .25s;box-shadow:-10px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer header{position:static;background:var(--deep)}
+#drawer .body{padding:18px 22px;overflow:auto;flex:1}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.line button{border:0;background:none;color:var(--rose);cursor:pointer;font:600 13px var(--sans)}
+.foot{padding:18px 22px;border-top:1px solid var(--line)}
+.foot input{margin-bottom:10px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--deep);color:#fff;padding:12px 22px;border-radius:99px;font:600 15px var(--sans);z-index:60;transition:transform .25s}
+#toast.show{transform:translate(-50%,0)}
+
+footer{background:var(--deep);color:#b9cbc6;padding:46px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+footer strong{color:#fff;font-family:var(--sans)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#drawer,#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Embellishers<span>.</span></a>
+    <nav aria-label="Main">
+      <a class="hide" href="#events">Events</a>
+      <a class="hide" href="#about">About</a>
+      <a class="hide" href="#gallery">Gallery</a>
+      <a href="#book">Book us</a>
+      <a class="hide" href="#shop">Accessories</a>
+      <button class="cartbtn" id="cartBtn" hidden aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <svg class="staff" viewBox="0 0 400 200" fill="none" stroke="#E0A526" stroke-width="3" aria-hidden="true"><path d="M0 40h400M0 70h400M0 100h400M0 130h400M0 160h400"/><circle cx="120" cy="130" r="14" fill="#E0A526"/><path d="M134 130V30"/><circle cx="250" cy="100" r="14" fill="#E0A526"/><path d="M264 100V0"/></svg>
+  <div class="wrap">
+    <div class="motto">Rooted in Christ. United in Love. Excellent in Service.</div>
+    <h1>Embellishers Music Band <em>worship that builds people</em></h1>
+    <p>An independent Christian music ministry in Kenya. Join us at an upcoming event or invite us to lead worship at yours.</p>
+    <a class="btn" href="#book">Book the band</a><a class="btn ghost" href="#events">See events</a>
+  </div>
+</div>
+
+<section id="events">
+  <div class="wrap">
+    <h2>Events</h2>
+    <p class="lead">Where we will be singing next. Tap “Book” on any event to ask about attending or hosting something similar.</p>
+    <div class="filters" role="group" aria-label="Filter events">
+      <button data-f="upcoming" aria-pressed="true">Upcoming</button>
+      <button data-f="past" aria-pressed="false">Past</button>
+      <button data-f="all" aria-pressed="false">All</button>
+    </div>
+    <div id="eventList"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>Who we are</h2>
+    <p class="lead">We exist to glorify God through music, to grow members in faith and character, and to raise the next generation of musicians and leaders. We serve with transparency in how we handle money, instruments and people’s data.</p>
+    <div class="pillars">
+      <div><h3>Rooted in Christ</h3><p>The Bible guides our faith and conduct. Prayer and a short Scripture reflection open every rehearsal.</p></div>
+      <div><h3>United in love</h3><p>We handle disagreements respectfully, care for one another, and keep leaders accountable to members.</p></div>
+      <div><h3>Excellent in service</h3><p>We rehearse with discipline, mentor young musicians, and use our gifts to serve rather than to be seen.</p></div>
+    </div>
+    <blockquote class="verse">“And whatsoever ye do, do it heartily, as to the Lord, and not unto men.”<small>Colossians 3:23</small></blockquote>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>Our gallery</h2>
+    <p class="lead">Moments from our rehearsals, services and outreach. Tap a photo to view it larger.</p>
+    <div class="gallery" id="gallery-grid"></div>
+    <p class="note" id="galEmpty" hidden>Photos are coming soon.</p>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <h2>Book Embellishers</h2>
+    <p class="lead">Churches, weddings, conferences, school and community events. Tell us the details and we will reply to confirm availability, any fees and logistics.</p>
+    <form class="form" id="bookForm">
+      <div><label for="bn">Your name</label><input id="bn" required autocomplete="name"></div>
+      <div><label for="bp">Phone / WhatsApp</label><input id="bp" type="tel" required autocomplete="tel" placeholder="07xx xxx xxx"></div>
+      <div><label for="be">Email (optional)</label><input id="be" type="email" autocomplete="email"></div>
+      <div><label for="bt">Event type</label>
+        <select id="bt"><option>Church service</option><option>Wedding</option><option>Conference / crusade</option><option>School / youth event</option><option>Community event</option><option>Other</option></select></div>
+      <div><label for="bd">Event date</label><input id="bd" type="date" required></div>
+      <div><label for="bv">Venue and town</label><input id="bv" required></div>
+      <div class="full"><label for="bm">Anything else we should know?</label><textarea id="bm" placeholder="Expected audience, program length, sound system available, honorarium…"></textarea></div>
+      <div class="full">
+        <button class="btn" type="submit" name="wa">Send request on WhatsApp</button>
+        <button class="btn ghost" type="button" id="mailBtn">Send by email instead</button>
+        <p class="note" style="margin-top:12px">Fees, expenses and honoraria are agreed in advance, as set out in our Code of Conduct.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<section id="shop" class="shop">
+  <div class="wrap">
+    <h2>Ministry accessories</h2>
+    <p class="lead">A few items to support the band’s equipment and outreach. Orders are confirmed on WhatsApp.</p>
+    <div class="grid" id="products"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Embellishers Music Band</strong><br>Independent Christian music ministry, Kenya.<br>Rooted in Christ. United in Love. Excellent in Service.</div>
+    <div><strong>Contact</strong><br><span id="fPhone"></span><br><a id="fMail" href="#"></a></div>
+    <div><strong>Safeguarding</strong><br>Concerns about safety or conduct can be raised with our welfare contact.<br>We protect children and adults at risk.</div>
+  </div>
+</footer>
+
+<aside id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <header><div class="wrap" style="padding:0 22px"><strong style="font-family:var(--sans)">Your cart</strong><button class="cartbtn" id="closeCart">Close</button></div></header>
+  <div class="body" id="cartBody"></div>
+  <div class="foot">
+    <div class="line" style="border:0;font-weight:700;font-family:var(--sans)"><span>Total</span><span id="cartTotal">KSh 0</span></div>
+    <label for="cn">Your name</label><input id="cn" autocomplete="name">
+    <label for="cp">Phone / WhatsApp</label><input id="cp" type="tel" autocomplete="tel">
+    <label for="cd">Delivery town or pickup at rehearsal</label><input id="cd">
+    <button class="btn" id="checkout" style="width:100%">Send order on WhatsApp</button>
+    <p class="note" style="margin-top:8px" id="payNote"></p>
+  </div>
+</aside>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><button class="p" aria-label="Previous">‹</button><img alt=""><p></p><button class="n" aria-label="Next">›</button></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ============ EDIT THIS BLOCK ============ */
+const CONFIG = {
+  whatsapp: "254700000000",          // international format, no + or spaces
+  email: "embellishersband@gmail.com", // replace with your real address
+  payment: "Pay by M-Pesa Till/Paybill: 000000 after we confirm your order.",
+  currency: "KSh"
+};
+const EVENTS = [  // date format YYYY-MM-DD. Replace these samples with real events.
+  {date:"2026-12-13", title:"Advent Worship Night", place:"Nairobi (venue to be confirmed)", type:"Worship", time:"5:00 PM", about:"An evening of congregational worship and Scripture reflection. Open to everyone."},
+  {date:"2026-12-24", title:"Christmas Carols Service", place:"Partner church, Nairobi", type:"Church", time:"6:00 PM", about:"Carols and testimonies with our partner church family."},
+  {date:"2027-01-09", title:"New Year Prayer & Praise", place:"Nairobi", type:"Prayer", time:"3:00 PM", about:"Commit the year to God with songs and a time of prayer."},
+  {date:"2026-10-25", title:"Foundation Framework Consultation", place:"Members only", type:"Members", time:"2:00 PM", about:"Members reviewed the ministry’s constitution and code of conduct."}
+];
+/* Put your photos in the "images" folder, then list them here. "wide" makes a photo larger. */
+const GALLERY = [
+  {src:"images/band-1.jpg", caption:"Leading worship", wide:true},
+  {src:"images/band-2.jpg", caption:"Rehearsal"},
+  {src:"images/band-3.jpg", caption:"Outreach"},
+  {src:"images/band-4.jpg", caption:"Church service"},
+  {src:"images/band-5.jpg", caption:"Band fellowship"},
+  {src:"images/band-6.jpg", caption:"Wedding ministration"}
+];
+const PRODUCTS = [
+  {id:"tee", name:"Embellishers T-shirt", price:1200, color:"#10282B", mark:"E", sizes:["S","M","L","XL","XXL"], desc:"Soft cotton tee with the band motto on the back."},
+  {id:"hood", name:"Ministry Hoodie", price:2800, color:"#9A6A00", mark:"H", sizes:["S","M","L","XL","XXL"], desc:"Warm fleece hoodie for rehearsals and outreach."},
+  {id:"cap", name:"Embroidered Cap", price:700, color:"#B4415A", mark:"C", sizes:["One size"], desc:"Adjustable cap with the Embellishers mark."},
+  {id:"mug", name:"Worship Mug", price:600, color:"#2F5D62", mark:"M", sizes:["Standard"], desc:"Ceramic mug printed with Colossians 2:6–7."},
+  {id:"band", name:"Wristband (pack of 3)", price:300, color:"#6B4C9A", mark:"W", sizes:["Standard"], desc:"Rooted in Christ. United in Love. Excellent in Service."},
+  {id:"tote", name:"Canvas Tote Bag", price:800, color:"#3E7C59", mark:"T", sizes:["Standard"], desc:"Sturdy bag for your Bible, notebook and music sheets."}
+];
+/* ========================================= */
+
+const $ = s => document.querySelector(s);
+const money = n => CONFIG.currency + " " + n.toLocaleString("en-KE");
+const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2400)}
+
+/* contact in footer */
+$("#fPhone").textContent = "WhatsApp +" + CONFIG.whatsapp;
+$("#fMail").textContent = CONFIG.email; $("#fMail").href = "mailto:" + CONFIG.email;
+$("#payNote").textContent = CONFIG.payment;
+
+/* events */
+let filter = "upcoming";
+const today = new Date(); today.setHours(0,0,0,0);
+function renderEvents(){
+  const list = EVENTS.map(e=>({...e,d:new Date(e.date+"T00:00:00")}))
+    .filter(e=> filter==="all" || (filter==="past") === (e.d<today))
+    .sort((a,b)=> filter==="past" ? b.d-a.d : a.d-b.d);
+  $("#eventList").innerHTML = list.length ? list.map(e=>{
+    const past = e.d<today;
+    return `<article class="event ${past?"past":""}">
+      <div class="date">${e.d.toLocaleString("en-GB",{month:"short"})}<b>${e.d.getDate()}</b>${e.d.getFullYear()}</div>
+      <div><h3>${e.title}</h3><p><span class="tag">${e.type}</span>${e.time} · ${e.place}</p><p>${e.about}</p></div>
+      ${past?"":`<button class="btn sm" data-book="${e.title}|${e.date}">Book</button>`}
+    </article>`}).join("") : `<p class="note">No events in this view yet. Check back soon or <a href="#book">book us</a> for yours.</p>`;
+}
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderEvents();
+});
+$("#eventList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-book]"); if(!b) return;
+  const [t,d]=b.dataset.book.split("|");
+  $("#bm").value = `I am asking about "${t}".`; $("#bd").value = d;
+  $("#book").scrollIntoView(); $("#bn").focus();
+});
+renderEvents();
+
+/* shop */
+$("#products").innerHTML = PRODUCTS.map(p=>`
+  <div class="card">
+    <div class="art" style="background:${p.color}" aria-hidden="true">${p.mark}</div>
+    <div class="in">
+      <h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="price">${money(p.price)}</div>
+      <label for="s-${p.id}" class="note">Size</label>
+      <select id="s-${p.id}">${p.sizes.map(s=>`<option>${s}</option>`).join("")}</select>
+      <button class="btn sm" data-add="${p.id}">Add to cart</button>
+    </div>
+  </div>`).join("");
+
+let cart = [];
+try{ cart = JSON.parse(localStorage.getItem("emb_cart")||"[]") }catch(e){}
+function saveCart(){ try{localStorage.setItem("emb_cart",JSON.stringify(cart))}catch(e){} renderCart() }
+function renderCart(){
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const cnt=cart.reduce((s,i)=>s+i.qty,0);$("#cartCount").textContent=cnt;$("#cartBtn").hidden=!cnt;
+  $("#cartTotal").textContent = money(total);
+  $("#cartBody").innerHTML = cart.length ? cart.map((i,n)=>`
+    <div class="line"><span>${i.name} (${i.size}) × ${i.qty}</span><span>${money(i.price*i.qty)}<br><button data-rm="${n}">Remove</button></span></div>`).join("")
+    : `<p class="note">Your cart is empty. Pick something from the accessories.</p>`;
+}
+$("#products").addEventListener("click",e=>{
+  const b=e.target.closest("[data-add]"); if(!b) return;
+  const p=PRODUCTS.find(x=>x.id===b.dataset.add), size=$("#s-"+p.id).value;
+  const ex=cart.find(i=>i.id===p.id&&i.size===size);
+  ex ? ex.qty++ : cart.push({id:p.id,name:p.name,price:p.price,size,qty:1});
+  saveCart(); toast(p.name+" added to cart");
+});
+$("#cartBody").addEventListener("click",e=>{
+  const b=e.target.closest("[data-rm]"); if(!b) return;
+  cart.splice(+b.dataset.rm,1); saveCart();
+});
+const drawer=$("#drawer");
+const setDrawer=o=>{drawer.classList.toggle("open",o);drawer.setAttribute("aria-hidden",!o)};
+$("#cartBtn").onclick=()=>setDrawer(true); $("#closeCart").onclick=()=>setDrawer(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false)});
+$("#checkout").onclick=()=>{
+  if(!cart.length) return toast("Add an item first");
+  const n=$("#cn").value.trim(), p=$("#cp").value.trim();
+  if(!n||!p) return toast("Enter your name and phone number");
+  const lines=cart.map(i=>`- ${i.name} (${i.size}) x${i.qty} = ${money(i.price*i.qty)}`).join("\n");
+  const msg=`Hello Embellishers, I would like to order:\n${lines}\nTotal: ${$("#cartTotal").textContent}\nName: ${n}\nPhone: ${p}\nDelivery/pickup: ${$("#cd").value||"to be agreed"}`;
+  window.open(waLink(msg),"_blank","noopener");
+};
+renderCart();
+
+/* gallery */
+const grid=$("#gallery-grid");
+grid.innerHTML=GALLERY.map(g=>`<figure class="${g.wide?"wide":""}" tabindex="0"><img src="${g.src}" alt="${g.caption}" loading="lazy"><figcaption>${g.caption}</figcaption></figure>`).join("");
+function checkGallery(){$("#galEmpty").hidden=!!grid.children.length}
+grid.querySelectorAll("img").forEach(im=>im.addEventListener("error",()=>{im.parentElement.remove();checkGallery()}));
+checkGallery();
+const lb=$("#lb");let cur=0;
+const shots=()=>[...grid.querySelectorAll("img")];
+function showShot(i){const a=shots();if(!a.length)return;cur=(i+a.length)%a.length;lb.querySelector("img").src=a[cur].src;lb.querySelector("img").alt=a[cur].alt;lb.querySelector("p").textContent=a[cur].alt;lb.classList.add("open")}
+grid.addEventListener("click",e=>{const f=e.target.closest("figure");if(f)showShot([...grid.children].indexOf(f))});
+grid.addEventListener("keydown",e=>{if(e.key==="Enter"){const f=e.target.closest("figure");if(f)showShot([...grid.children].indexOf(f))}});
+lb.querySelector(".x").onclick=()=>lb.classList.remove("open");
+lb.querySelector(".p").onclick=()=>showShot(cur-1);
+lb.querySelector(".n").onclick=()=>showShot(cur+1);
+lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");if(e.key==="ArrowLeft")showShot(cur-1);if(e.key==="ArrowRight")showShot(cur+1)});
+
+/* booking */
+const minDate=new Date().toISOString().slice(0,10); $("#bd").min=minDate;
+function bookingText(){
+  return `Booking request for Embellishers Music Band\nName: ${$("#bn").value}\nPhone: ${$("#bp").value}\nEmail: ${$("#be").value||"-"}\nEvent type: ${$("#bt").value}\nDate: ${$("#bd").value}\nVenue: ${$("#bv").value}\nNotes: ${$("#bm").value||"-"}`;
+}
+$("#bookForm").addEventListener("submit",e=>{
+  e.preventDefault(); window.open(waLink(bookingText()),"_blank","noopener"); toast("Opening WhatsApp…");
+});
+$("#mailBtn").onclick=()=>{
+  if(!$("#bookForm").reportValidity()) return;
+  location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking request: "+$("#bt").value)}&body=${encodeURIComponent(bookingText())}`;
+};
+</script>
+</body>
+</html>
