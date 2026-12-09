@@ -31,7 +31,18 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav{display:flex;gap:22px;font-size:15px;align-items:center}
 nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--gold)}
 .cartbtn[hidden]{display:none}.cartbtn{background:var(--gold);color:var(--deep);border:0;border-radius:99px;padding:6px 14px;font:700 14px var(--sans);cursor:pointer}
-@media(max-width:720px){nav a.hide{display:none}nav{gap:12px}}
+.hdr-r{display:flex;align-items:center;gap:16px}
+#menuBtn{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+#menuBtn span{display:block;width:24px;height:3px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+#menuBtn[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+#menuBtn[aria-expanded=true] span:nth-child(2){opacity:0}
+#menuBtn[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:720px){
+  #menuBtn{display:flex}
+  #mainNav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);padding:6px 22px 16px;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+  #mainNav.open{display:flex}
+  #mainNav a{padding:14px 0;font-size:18px;border-bottom:1px solid rgba(255,255,255,.12);opacity:1}
+}
 
 .hero{background:var(--deep);color:#fff;padding:96px 0 110px;position:relative;overflow:hidden}
 .hero h1{font-size:clamp(44px,9.5vw,112px);line-height:.95;font-weight:800;letter-spacing:-.04em;max-width:12ch}
@@ -124,6 +135,14 @@ footer{background:var(--deep);color:#b9cbc6;padding:46px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
 footer strong{color:#fff;font-family:var(--sans)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#drawer,#toast{transition:none}}
+.hero .wrap{position:relative;z-index:2}
+.slides{position:absolute;inset:0;z-index:0;overflow:hidden}
+.slides .track{position:absolute;top:0;bottom:0;left:0;display:flex;animation:belt var(--dur,60s) linear infinite}
+.slides .track div{flex:0 0 var(--w,100vw);background-size:cover;background-position:center}
+@keyframes belt{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.slides:not(:empty)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,32,.88),rgba(11,29,32,.55))}
+.slides:not(:empty)~.staff{display:none}
+@media(prefers-reduced-motion:reduce){.slides .track{animation:none;transform:none}}
 </style>
 </head>
 <body>
@@ -131,24 +150,28 @@ footer strong{color:#fff;font-family:var(--sans)}
 <header>
   <div class="wrap">
     <a class="logo" href="#top">Embellishers<span>.</span></a>
-    <nav aria-label="Main">
-      <a class="hide" href="#events">Events</a>
-      <a class="hide" href="#about">About</a>
-      <a class="hide" href="#gallery">Gallery</a>
-      <a href="#book">Book us</a>
-      <a class="hide" href="#shop">Accessories</a>
+    <div class="hdr-r">
+      <nav id="mainNav" aria-label="Main">
+        <a href="#events">Events</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#book">Book us</a>
+        <a href="#shop">Accessories</a>
+      </nav>
       <button class="cartbtn" id="cartBtn" hidden aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
-    </nav>
+      <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
 <main id="top">
 <div class="hero">
+  <div class="slides" id="slides" aria-hidden="true"></div>
   <svg class="staff" viewBox="0 0 400 200" fill="none" stroke="#E0A526" stroke-width="3" aria-hidden="true"><path d="M0 40h400M0 70h400M0 100h400M0 130h400M0 160h400"/><circle cx="120" cy="130" r="14" fill="#E0A526"/><path d="M134 130V30"/><circle cx="250" cy="100" r="14" fill="#E0A526"/><path d="M264 100V0"/></svg>
   <div class="wrap">
     <div class="motto">Rooted in Christ. United in Love. Excellent in Service.</div>
     <h1>Embellishers Music Band <em>worship that builds people</em></h1>
-    <p>An independent Christian music ministry in Kenya. Join us at an upcoming event or invite us to lead worship at yours.</p>
+    <p>A Christian Music Ministry centered on Jesus Christ and guided by the Word of God. Grounded in prayer and committed to the work of the HolySpirit. Committed to love others and using gifts to serve God.</p>
     <a class="btn" href="#book">Book the band</a><a class="btn ghost" href="#events">See events</a>
   </div>
 </div>
@@ -181,7 +204,7 @@ footer strong{color:#fff;font-family:var(--sans)}
 
 <section id="gallery">
   <div class="wrap">
-    <h2>Our gallery</h2>
+    <h2>Portfolio</h2>
     <p class="lead">Moments from our rehearsals, services and outreach. Tap a photo to view it larger.</p>
     <div class="gallery" id="gallery-grid"></div>
     <p class="note" id="galEmpty" hidden>Photos are coming soon.</p>
@@ -265,6 +288,9 @@ const GALLERY = [
   {src:"images/band-5.jpg", caption:"Band fellowship"},
   {src:"images/band-6.jpg", caption:"Wedding ministration"}
 ];
+/* Homepage background slideshow (band photos). Wide, landscape photos work best. */
+const HERO_IMAGES = ["images/hero-1.jpg","images/hero-2.jpg","images/hero-3.jpg","images/hero-4.jpg"];
+const HERO_CM_PER_SEC = 3;    // constant speed, photos never stop (CSS centimetres per second)
 const PRODUCTS = [
   {id:"tee", name:"Embellishers T-shirt", price:1200, color:"#10282B", mark:"E", sizes:["S","M","L","XL","XXL"], desc:"Soft cotton tee with the band motto on the back."},
   {id:"hood", name:"Ministry Hoodie", price:2800, color:"#9A6A00", mark:"H", sizes:["S","M","L","XL","XXL"], desc:"Warm fleece hoodie for rehearsals and outreach."},
@@ -379,6 +405,40 @@ lb.querySelector(".n").onclick=()=>showShot(cur+1);
 lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open")});
 document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");if(e.key==="ArrowLeft")showShot(cur-1);if(e.key==="ArrowRight")showShot(cur+1)});
 
+/* hero slideshow: one endless belt of photos moving right, never pausing */
+(function(){
+  const box=$("#slides"),good=[];
+  const pxPerSec=HERO_CM_PER_SEC*96/2.54;   /* CSS cm: 1cm = 96/2.54 px */
+  let pending=HERO_IMAGES.length,track;
+  function size(){
+    const w=box.offsetWidth;
+    box.style.setProperty("--w",w+"px");
+    box.style.setProperty("--dur",(good.length*w/pxPerSec)+"s");
+  }
+  function build(){
+    if(!good.length)return;
+    track=document.createElement("div");track.className="track";
+    [...good,...good].forEach(src=>{const d=document.createElement("div");d.style.backgroundImage=`url("${src}")`;track.appendChild(d)});
+    box.appendChild(track);size();
+    let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(size,200)});
+  }
+  HERO_IMAGES.forEach(src=>{
+    const im=new Image();
+    im.onload=()=>{good.push(src);if(--pending===0)build()};
+    im.onerror=()=>{if(--pending===0)build()};
+    im.src=src;
+  });
+})();
+
+/* mobile menu */
+(function(){
+  const btn=$("#menuBtn"),nav=$("#mainNav");
+  const set=o=>{nav.classList.toggle("open",o);btn.setAttribute("aria-expanded",o)};
+  btn.onclick=()=>set(!nav.classList.contains("open"));
+  nav.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
+})();
+
 /* booking */
 const minDate=new Date().toISOString().slice(0,10); $("#bd").min=minDate;
 function bookingText(){
@@ -388,7 +448,7 @@ $("#bookForm").addEventListener("submit",e=>{
   e.preventDefault(); window.open(waLink(bookingText()),"_blank","noopener"); toast("Opening WhatsApp…");
 });
 $("#mailBtn").onclick=()=>{
-  if(!$("#bookForm").reportValidity()) return;
+  if(!$("#bookForrxf ws3ary Pppm").reportValidity()) return;
   location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking request: "+$("#bt").value)}&body=${encodeURIComponent(bookingText())}`;
 };
 </script>
